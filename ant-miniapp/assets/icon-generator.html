@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>图标生成器</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #333; color: #fff; padding: 20px; }
+        .icon-container { display: flex; flex-wrap: wrap; gap: 20px; }
+        .icon-box { 
+            background: #5d4037; 
+            border-radius: 15px; 
+            padding: 20px; 
+            text-align: center;
+            width: 120px;
+        }
+        .icon-box.active { background: #ffb300; }
+        .emoji { font-size: 48px; margin-bottom: 10px; }
+        .icon-box.active .emoji { color: #5d4037; }
+        .label { font-size: 14px; }
+        .title { font-size: 24px; margin-bottom: 20px; }
+        .section { margin: 20px 0; padding: 20px; background: #444; border-radius: 10px; }
+        h3 { color: #ffb300; }
+        pre { background: #222; padding: 10px; border-radius: 5px; overflow-x: auto; }
+        button { 
+            background: #ffb300; 
+            color: #333; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover { background: #ff9800; }
+    </style>
+</head>
+<body>
+    <h1 class="title">🐜 蚂蚁世界 - 图标生成器</h1>
+    
+    <div class="section">
+        <h3>📱 TabBar 图标预览</h3>
+        <p>这些是图标预览，emoji在大屏幕上显示效果更好</p>
+        
+        <h4>未选中状态</h4>
+        <div class="icon-container">
+            <div class="icon-box"><div class="emoji">🏠</div><div class="label">首页</div></div>
+            <div class="icon-box"><div class="emoji">🐜</div><div class="label">蚁巢</div></div>
+            <div class="icon-box"><div class="emoji">📋</div><div class="label">任务</div></div>
+            <div class="icon-box"><div class="emoji">🗺️</div><div class="label">探索</div></div>
+            <div class="icon-box"><div class="emoji">👤</div><div class="label">我的</div></div>
+        </div>
+        
+        <h4>选中状态</h4>
+        <div class="icon-container">
+            <div class="icon-box active"><div class="emoji">🏠</div><div class="label">首页</div></div>
+            <div class="icon-box active"><div class="emoji">🐜</div><div class="label">蚁巢</div></div>
+            <div class="icon-box active"><div class="emoji">📋</div><div class="label">任务</div></div>
+            <div class="icon-box active"><div class="emoji">🗺️</div><div class="label">探索</div></div>
+            <div class="icon-box active"><div class="emoji">👤</div><div class="label">我的</div></div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h3>🔧 快速获取图标的方法</h3>
+        
+        <h4>方法1: 复制以下链接到浏览器下载</h4>
+        <pre>
+        # 使用emojiall下载高清emoji
+        https://www.emojiall.com/emoji/%F0%9F%90%9C  (蚂蚁)
+        https://www.emojiall.com/emoji/%F0%9F%8F%A0  (蚁穴)
+        https://www.emojiall.com/emoji/%F0%9F%93%8B  (任务)
+        https://www.emojiall.com/emoji/%F0%9F%97%BA  (地图)
+        https://www.emojiall.com/emoji/%F0%9F%91%A4  (用户)
+        </pre>
+        
+        <h4>方法2: 使用IconFont图标库</h4>
+        <pre>
+        1. 访问 https://www.iconfont.cn/
+        2. 搜索: ant, home, clipboard, location, user
+        3. 下载SVG/PNG格式
+        </pre>
+        
+        <h4>方法3: 直接使用emoji</h4>
+        <p>微信小程序支持emoji作为图标，只需在 app.json 中:</p>
+        <pre>
+        "tabBar": {
+            "list": [{
+                "pagePath": "pages/home/home",
+                "text": "🐜首页"
+            }]
+        }
+        </pre>
+    </div>
+    
+    <div class="section">
+        <h3>📦 图标文件要求</h3>
+        <ul>
+            <li>格式: PNG (支持透明)</li>
+            <li>尺寸: 81x81 像素 (2倍图建议 162x162)</li>
+            <li>命名: xxx.png / xxx-active.png</li>
+            <li>目录: assets/icons/</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h3>🚀 快速开始</h3>
+        <p>如果没有图标，小程序会使用纯文字显示TabBar。</p>
+        <p>当前配置已更新为不强制要求图标文件。</p>
+        <button onclick="alert('请将图标文件放入 assets/icons/ 目录')">查看图标目录</button>
+    </div>
+</body>
+</html>

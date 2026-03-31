@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/simulation/simulation",
+    "pages/colony/colony",
+    "pages/mission/mission",
+    "pages/map/map",
+    "pages/mine/mine",
+    "pages/anthology/anthology"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#5d4037",
+    "navigationBarTitleText": "蚂蚁世界",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#3e2723",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8d6e63",
+    "selectedColor": "#ffb300",
+    "backgroundColor": "#4e342e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/simulation/simulation",
+        "text": "世界"
+      },
+      {
+        "pagePath": "pages/colony/colony",
+        "text": "蚁巢"
+      },
+      {
+        "pagePath": "pages/mission/mission",
+        "text": "任务"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于探索新区域"
+    }
+  },
+  "requiredBackgroundModes": ["audio"],
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

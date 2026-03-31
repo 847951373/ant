@@ -1,0 +1,98 @@
+<view class="container">
+  <!-- 玩家信息 -->
+  <view class="player-card">
+    <view class="avatar">
+      <image src="{{player.avatar || '/assets/images/ant-queen.png'}}" mode="aspectFill"></image>
+    </view>
+    <view class="player-info">
+      <text class="player-name">{{player.name}}</text>
+      <text class="player-title">{{player.title}}</text>
+      <view class="player-level">
+        <text>Lv.{{player.level}}</text>
+        <view class="exp-bar">
+          <view class="exp-fill" style="width: {{player.experience % 100}}%"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置列表 -->
+  <view class="settings-section">
+    <text class="section-title">⚙️ 设置</text>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-icon">🔊</text>
+        <text class="setting-name">音效</text>
+      </view>
+      <switch checked="{{settings.soundEnabled}}" bindchange="onSettingChange" data-key="soundEnabled" color="#ffb300"/>
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-icon">🎵</text>
+        <text class="setting-name">背景音乐</text>
+      </view>
+      <switch checked="{{settings.musicEnabled}}" bindchange="onSettingChange" data-key="musicEnabled" color="#ffb300"/>
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-icon">🔔</text>
+        <text class="setting-name">消息通知</text>
+      </view>
+      <switch checked="{{settings.notifications}}" bindchange="onSettingChange" data-key="notifications" color="#ffb300"/>
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-icon">💾</text>
+        <text class="setting-name">自动保存</text>
+      </view>
+      <switch checked="{{settings.autoSave}}" bindchange="onSettingChange" data-key="autoSave" color="#ffb300"/>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="data-section">
+    <text class="section-title">📦 数据管理</text>
+    
+    <button class="data-btn" bindtap="exportSave">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">导出存档</text>
+    </button>
+    
+    <button class="data-btn" bindtap="importSave">
+      <text class="btn-icon">📥</text>
+      <text class="btn-text">导入存档</text>
+    </button>
+    
+    <button class="data-btn danger" bindtap="resetGame">
+      <text class="btn-icon">🗑️</text>
+      <text class="btn-text">重置游戏</text>
+    </button>
+  </view>
+
+  <!-- 其他 -->
+  <view class="other-section">
+    <text class="section-title">📱 其他</text>
+    
+    <button class="other-btn" bindtap="feedback">
+      <text class="btn-icon">💬</text>
+      <text class="btn-text">意见反馈</text>
+      <text class="btn-arrow">›</text>
+    </button>
+    
+    <button class="other-btn" bindtap="about">
+      <text class="btn-icon">ℹ️</text>
+      <text class="btn-text">关于游戏</text>
+      <text class="btn-arrow">›</text>
+    </button>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text class="version">v{{version}}</text>
+    <text class="copyright">🐜 蚂蚁世界</text>
+  </view>
+</view>

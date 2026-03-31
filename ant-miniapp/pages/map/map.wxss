@@ -1,0 +1,221 @@
+/* pages/map/map.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a237e 0%, #3e2723 100%);
+  padding: 20rpx;
+  padding-bottom: 150rpx;
+}
+
+.current-area {
+  background: linear-gradient(135deg, rgba(255,179,0,0.2), rgba(255,152,0,0.1));
+  border-radius: 25rpx;
+  padding: 30rpx;
+  margin-bottom: 25rpx;
+  border: 2rpx solid rgba(255,179,0,0.3);
+}
+
+.area-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.area-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffb300;
+}
+
+.area-level {
+  background: #ff9800;
+  padding: 5rpx 15rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: #fff;
+}
+
+.area-info {
+  margin-top: 15rpx;
+}
+
+.area-desc {
+  font-size: 26rpx;
+  color: #bcaaa4;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.area-stats {
+  display: flex;
+  gap: 40rpx;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+}
+
+.stat-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.stat-value {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #8d6e63;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ffb300;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.resource-section, .enemy-section, .event-section, .discovered-section, .explore-section {
+  background: rgba(0,0,0,0.3);
+  border-radius: 20rpx;
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+}
+
+.resource-list, .enemy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.resource-item, .enemy-item {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  border-radius: 15rpx;
+  padding: 20rpx;
+}
+
+.resource-icon, .enemy-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.resource-info, .enemy-info {
+  flex: 1;
+}
+
+.resource-name, .enemy-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+}
+
+.resource-amount, .enemy-stats {
+  font-size: 22rpx;
+  color: #8d6e63;
+  display: block;
+  margin-top: 5rpx;
+}
+
+.collect-btn, .fight-btn {
+  background: linear-gradient(135deg, #4caf50, #8bc34a);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 10rpx 25rpx;
+  border-radius: 20rpx;
+}
+
+.fight-btn {
+  background: linear-gradient(135deg, #f44336, #e91e63);
+}
+
+.event-btn {
+  background: linear-gradient(135deg, #9c27b0, #673ab7);
+  color: #fff;
+  padding: 25rpx;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.event-icon {
+  font-size: 40rpx;
+  margin-right: 15rpx;
+}
+
+.event-text {
+  font-size: 30rpx;
+}
+
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15rpx;
+}
+
+.area-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 15rpx;
+  padding: 25rpx;
+  text-align: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.area-card.current {
+  background: rgba(76,175,80,0.3);
+  border: 2rpx solid #4caf50;
+}
+
+.area-card.explore {
+  background: rgba(255,152,0,0.2);
+  border: 2rpx dashed #ff9800;
+}
+
+.card-icon {
+  font-size: 50rpx;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.card-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+}
+
+.card-level {
+  font-size: 22rpx;
+  color: #8d6e63;
+  display: block;
+  margin-top: 5rpx;
+}
+
+.current-badge {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  background: #4caf50;
+  color: #fff;
+  font-size: 18rpx;
+  padding: 3rpx 10rpx;
+  border-radius: 10rpx;
+}
+
+.explore-hint {
+  font-size: 20rpx;
+  color: #ff9800;
+  display: block;
+  margin-top: 8rpx;
+}

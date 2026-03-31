@@ -1,0 +1,122 @@
+<view class="container">
+  <!-- 统计概览 -->
+  <view class="stats-panel">
+    <text class="panel-title">📊 游戏统计</text>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{formatNumber(statistics.totalPlayTime / 3600)}}</text>
+        <text class="stat-label">游玩时长(h)</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{formatNumber(statistics.totalFoodCollected)}}</text>
+        <text class="stat-label">累计收集食物</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{statistics.totalAntsBorn}}</text>
+        <text class="stat-label">累计出生</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{statistics.totalAntsDied}}</text>
+        <text class="stat-label">累计死亡</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{statistics.missionsCompleted}}</text>
+        <text class="stat-label">完成任务</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{statistics.areasDiscovered}}</text>
+        <text class="stat-label">发现区域</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务分类 -->
+  <view class="task-types">
+    <view 
+      class="type-btn {{currentType === item.id ? 'active' : ''}}"
+      wx:for="{{taskTypes}}"
+      wx:key="id"
+      bindtap="onSwitchType"
+      data-type="{{item.id}}"
+    >
+      <text class="type-icon">{{item.icon}}</text>
+      <text class="type-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="task-list">
+    <text class="panel-title">📋 任务列表</text>
+    
+    <view class="task-item {{task.completed ? 'completed' : ''}}" wx:for="{{tasks}}" wx:key="id">
+      <view class="task-info">
+        <text class="task-name">{{item.name}}</text>
+        <text class="task-desc">{{item.description}}</text>
+        <view class="task-progress">
+          <view class="progress-bar">
+            <view class="progress-fill {{item.completed ? 'completed' : ''}}" style="width: {{item.progress / item.target * 100}}%"></view>
+          </view>
+          <text class="progress-text">{{item.progress}}/{{item.target}}</text>
+        </view>
+      </view>
+      <view class="task-reward">
+        <text class="reward-label">奖励</text>
+        <view class="reward-items">
+          <text wx:if="{{item.reward.food}}">🍖 {{item.reward.food}}</text>
+          <text wx:if="{{item.reward.materials}}">🪵 {{item.reward.materials}}</text>
+          <text wx:if="{{item.reward.pheromones}}">🌫️ {{item.reward.pheromones}}</text>
+          <text wx:if="{{item.reward.royalJelly}}">👑 {{item.reward.royalJelly}}</text>
+        </view>
+        <button 
+          class="claim-btn {{task.completed || task.progress < task.target ? 'disabled' : ''}}"
+          wx:if="{{currentType !== 'daily'}}"
+          bindtap="claimReward"
+          data-taskid="{{item.id}}"
+          disabled="{{task.completed || task.progress < task.target}}"
+        >
+          {{task.completed ? '已领取' : (task.progress >= task.target ? '领取' : '进行中')}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成就列表 -->
+  <view class="achievement-section">
+    <text class="panel-title">🏆 成就</text>
+    <view class="achievement-grid">
+      <view 
+        class="achievement-item {{achievement.unlocked ? 'unlocked' : ''}}"
+        wx:for="{{achievements}}"
+        wx:key="id"
+        bindtap="viewAchievement"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+        data-desc="{{item.description}}"
+        data-unlocked="{{achievement.unlocked}}"
+      >
+        <text class="achievement-icon">{{achievement.unlocked ? '🏆' : '🔒'}}</text>
+        <text class="achievement-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 科技树 -->
+  <view class="tech-section">
+    <text class="panel-title">🔬 科技研究</text>
+    <view class="tech-list">
+      <!-- 可研究科技 -->
+      <view class="tech-item available" wx:for="{{availableTechs}}" wx:key="id" bindtap="researchTech" data-techid="{{item.id}}">
+        <text class="tech-icon">🔬</text>
+        <view class="tech-info">
+          <text class="tech-name">{{item.name}}</text>
+          <text class="tech-desc">{{item.description}}</text>
+          <view class="tech-cost">
+            <text wx:if="{{item.cost.pheromones}}">🌫️ {{item.cost.pheromones}}</text>
+            <text wx:if="{{item.cost.materials}}">🪵 {{item.cost.materials}}</text>
+          </view>
+        </view>
+        <button class="research-btn">研究</button>
+      </view>
+    </view>
+  </view>
+</view>

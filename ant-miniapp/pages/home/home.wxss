@@ -1,0 +1,280 @@
+/* pages/home/home.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #3e2723 0%, #5d4037 50%, #4e342e 100%);
+  padding: 20rpx;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: rgba(0,0,0,0.2);
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #8d6e63;
+  margin-right: 20rpx;
+}
+
+.avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffb300;
+}
+
+.title {
+  font-size: 24rpx;
+  color: #a1887f;
+  margin: 5rpx 0;
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #bcaaa4;
+}
+
+.exp-bar {
+  width: 100rpx;
+  height: 8rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4rpx;
+  margin-left: 10rpx;
+}
+
+.exp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #8bc34a);
+  border-radius: 4rpx;
+}
+
+.game-time {
+  background: rgba(0,0,0,0.3);
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.panel-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ffb300;
+  margin-bottom: 15rpx;
+  padding-left: 10rpx;
+  border-left: 4rpx solid #ffb300;
+}
+
+.resource-panel, .colony-panel, .quick-actions, .mission-preview {
+  background: rgba(0,0,0,0.25);
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.resource-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15rpx;
+  padding: 15rpx;
+}
+
+.resource-icon {
+  font-size: 40rpx;
+  margin-right: 15rpx;
+}
+
+.resource-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-name {
+  font-size: 22rpx;
+  color: #a1887f;
+}
+
+.resource-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.resource-bar {
+  width: 100%;
+  height: 6rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 3rpx;
+  margin: 5rpx 0;
+}
+
+.resource-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #8bc34a);
+  border-radius: 3rpx;
+}
+
+.resource-limit {
+  font-size: 18rpx;
+  color: #8d6e63;
+}
+
+.colony-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffb300;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #a1887f;
+}
+
+.ant-distribution {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,255,255,0.05);
+  border-radius: 15rpx;
+  padding: 20rpx;
+}
+
+.ant-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ant-icon {
+  font-size: 36rpx;
+}
+
+.ant-count {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+  margin: 5rpx 0;
+}
+
+.ant-name {
+  font-size: 20rpx;
+  color: #8d6e63;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15rpx;
+  padding: 20rpx 10rpx;
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-name {
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.mission-list {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15rpx;
+  padding: 15rpx;
+}
+
+.mission-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.mission-name {
+  font-size: 26rpx;
+  color: #fff;
+}
+
+.mission-progress {
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar {
+  width: 120rpx;
+  height: 10rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 5rpx;
+  margin-right: 10rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff9800, #ffb300);
+  border-radius: 5rpx;
+}
+
+.progress-text {
+  font-size: 22rpx;
+  color: #a1887f;
+}
+
+.tip-bar {
+  background: rgba(0,0,0,0.3);
+  padding: 15rpx 20rpx;
+  border-radius: 10rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8d6e63;
+}

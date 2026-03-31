@@ -1,0 +1,49 @@
+<view class="container">
+  <!-- 分类切换 -->
+  <view class="category-tabs">
+    <view 
+      class="tab {{currentCategory === item.id ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      bindtap="onSwitchCategory"
+      data-category="{{item.id}}"
+    >
+      <text class="tab-icon">{{item.icon}}</text>
+      <text class="tab-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 图鉴列表 -->
+  <view class="encyclopedia-list">
+    <view 
+      class="item-card {{item.unlocked ? '' : 'locked'}}"
+      wx:for="{{encyclopedia}}"
+      wx:key="id"
+      bindtap="onViewDetail"
+      data-id="{{item.id}}"
+      data-name="{{item.name}}"
+      data-desc="{{item.description}}"
+      data-unlocked="{{item.unlocked}}"
+    >
+      <view class="item-icon">
+        <text wx:if="{{item.unlocked}}">{{getCategoryIcon(currentCategory)}}</text>
+        <text wx:else>🔒</text>
+      </view>
+      <view class="item-info">
+        <text class="item-name">{{item.unlocked ? item.name : '???'}}</text>
+        <text class="item-desc">{{item.unlocked ? item.description : '未解锁'}}</text>
+      </view>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 解锁进度 -->
+  <view class="unlock-progress">
+    <text class="progress-text">
+      已解锁: {{unlockedCount}} / {{encyclopedia.length}}
+    </text>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{unlockedCount / encyclopedia.length * 100}}%"></view>
+    </view>
+  </view>
+</view>

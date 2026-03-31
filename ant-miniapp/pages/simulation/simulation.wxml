@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- 世界画布 -->
+  <view class="canvas-wrapper" 
+        bindtouchstart="onCanvasTouchStart" 
+        bindtouchmove="onCanvasTouchMove" 
+        bindtouchend="onCanvasTouchEnd">
+    <canvas id="worldCanvas" class="world-canvas" canvas-id="worldCanvas"></canvas>
+    
+    <!-- 状态显示 -->
+    <view class="status-overlay">
+      <view class="status-row">
+        <text class="status-text">🐜 {{antCount}} ⚔️ {{dispatchConfig.soldiers}} 👾 {{enemyCount}} 🍖 {{foodCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模式切换 -->
+  <view class="mode-panel">
+    <text class="mode-label">模式:</text>
+    <button class="mode-btn {{dispatchConfig.patrolMode === 'collect' ? 'active' : ''}}" bindtap="onModeChange" data-mode="collect">采集</button>
+    <button class="mode-btn {{dispatchConfig.patrolMode === 'patrol' ? 'active' : ''}}" bindtap="onModeChange" data-mode="patrol">巡逻</button>
+  </view>
+
+  <!-- 资源显示 -->
+  <view class="resources-bar">
+    <view class="resource-item">
+      <text class="res-icon">🍖</text>
+      <text class="res-value">{{colonyResources.food}}</text>
+    </view>
+    <view class="resource-item">
+      <text class="res-icon">🪵</text>
+      <text class="res-value">{{colonyResources.materials}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">采集</text>
+      <text class="stat-value">{{stats.collected}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">胜利</text>
+      <text class="stat-value">{{stats.won}}</text>
+    </view>
+  </view>
+</view>

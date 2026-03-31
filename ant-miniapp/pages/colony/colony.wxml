@@ -1,0 +1,179 @@
+<view class="container">
+  <view class="colony-header">
+    <view class="colony-title">
+      <text class="title">蚁群状态</text>
+    </view>
+    <view class="colony-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{colony.population}}</text>
+        <text class="stat-label">蚁口</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{colony.prosperity}}%</text>
+        <text class="stat-label">繁荣度</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{colony.morale}}%</text>
+        <text class="stat-label">士气</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="status-section">
+    <view class="status-item">
+      <text class="status-label">速度</text>
+      <slider class="speed-slider" min="0.5" max="3" step="0.5" value="{{speed}}" bindchange="onSpeedChange" show-value/>
+    </view>
+    <view class="status-item">
+      <text class="status-label">蚁巢容量</text>
+      <text class="status-value">{{colony.population}} / {{colony.maxPopulation}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="title">蚂蚁列表</text>
+      <button class="world-btn" bindtap="goToWorld">世界</button>
+    </view>
+    <view class="ant-list">
+      <view class="ant-item {{selectedAnt.key === item.key ? 'selected' : ''}}" 
+            wx:for="{{antDetails}}" 
+            wx:key="key"
+            bindtap="onSelectAnt"
+            data-type="{{item.key}}">
+        <view class="ant-icon-wrapper">
+          <text class="ant-icon {{item.color}}">{{item.icon}}</text>
+        </view>
+        <view class="ant-info">
+          <text class="ant-name">{{item.name}}</text>
+          <text class="ant-ability">{{item.ability}}</text>
+        </view>
+        <view class="ant-count">
+          <text class="count">{{item.count}}</text>
+          <text class="unit">只</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="ant-detail" wx:if="{{selectedAnt}}">
+    <view class="detail-header">
+      <text class="detail-icon">{{selectedAnt.icon}}</text>
+      <view class="detail-info">
+        <text class="detail-name">{{selectedAnt.name}}</text>
+        <text class="detail-ability">{{selectedAnt.ability}}</text>
+      </view>
+    </view>
+
+    <view class="detail-stats">
+      <view class="detail-stat">
+        <text class="label">数量</text>
+        <text class="value">{{selectedAnt.count}}</text>
+      </view>
+      <view class="detail-stat">
+        <text class="label">消耗</text>
+        <text class="value">{{selectedAnt.count * 0.5}}/h</text>
+      </view>
+    </view>
+
+    <view class="train-panel" wx:if="{{selectedAnt.key !== 'queen'}}">
+      <view class="train-header">
+        <text class="train-title">训练{{selectedAnt.name}}</text>
+      </view>
+      <view class="train-info">
+        <text class="train-cost">消耗：10材料 + 5能量 / 只</text>
+        <text class="train-capacity">蚁巢容量：{{colony.population}} / {{colony.maxPopulation}}</text>
+      </view>
+      <view class="train-buttons">
+        <button class="train-btn train-1" bindtap="onTrainAnt" data-type="{{selectedAnt.key}}" data-count="1">+1</button>
+        <button class="train-btn train-10" bindtap="onTrainAnt" data-type="{{selectedAnt.key}}" data-count="10">+10</button>
+        <button class="train-btn train-max" bindtap="onTrainMax" data-type="{{selectedAnt.key}}">MAX</button>
+        <button class="train-btn train-custom" bindtap="onTrainCustom" data-type="{{selectedAnt.key}}">自定义</button>
+      </view>
+    </view>
+
+    <view class="dispatch-panel" wx:if="{{selectedAnt.key === 'workers' || selectedAnt.key === 'soldiers'}}">
+      <view class="dispatch-header">
+        <text class="dispatch-icon">{{selectedAnt.icon}}</text>
+        <text class="dispatch-title">{{selectedAnt.name}}派遣</text>
+      </view>
+      
+      <view class="slider-section">
+        <view class="slider-labels">
+          <text class="slider-label">已派遣</text>
+          <text class="slider-value">{{dispatch[selectedAnt.key] || 0}}</text>
+          <text class="slider-label">只</text>
+        </view>
+        
+        <view class="slider-bar">
+          <view class="slider-track"></view>
+          <view class="slider-fill" style="width: {{(dispatch[selectedAnt.key] || 0) / selectedAnt.count * 100}}%"></view>
+        </view>
+        
+        <view class="slider-controls">
+          <button class="slider-btn minus" bindtap="onDispatchMinus" data-type="{{selectedAnt.key}}">-</button>
+          <button class="slider-btn minus" bindtap="onDispatchMinus10" data-type="{{selectedAnt.key}}">-10</button>
+          <text class="slider-info">{{selectedAnt.count - (dispatch[selectedAnt.key] || 0)}} 只可用</text>
+          <button class="slider-btn plus" bindtap="onDispatchPlus10" data-type="{{selectedAnt.key}}">+10</button>
+          <button class="slider-btn plus" bindtap="onDispatchPlus" data-type="{{selectedAnt.key}}">+</button>
+        </view>
+      </view>
+      
+      <view class="mode-section">
+        <text class="mode-label">工作模式</text>
+        <view class="mode-tabs">
+          <view class="mode-tab {{dispatch.patrolMode === 'collect' ? 'active' : ''}}" bindtap="onModeSelect" data-mode="collect">
+            <text class="mode-icon">🍎</text>
+            <text class="mode-text">采集</text>
+          </view>
+          <view class="mode-tab {{dispatch.patrolMode === 'patrol' ? 'active' : ''}}" bindtap="onModeSelect" data-mode="patrol">
+            <text class="mode-icon">⚔️</text>
+            <text class="mode-text">巡逻</text>
+          </view>
+        </view>
+      </view>
+      
+      <button class="world-btn" bindtap="goToWorld">
+        <text class="world-btn-icon">🌍</text>
+        <text class="world-btn-text">进入世界</text>
+      </button>
+    </view>
+
+    <button class="action-btn" bindtap="showOperations">更多操作</button>
+  </view>
+
+  <view class="facility-section">
+    <view class="section-header">
+      <text class="title">设施</text>
+    </view>
+    <view class="facility-grid">
+      <view class="facility-item">
+        <text class="facility-icon">🍄</text>
+        <text class="facility-name">食物储存</text>
+        <text class="facility-level">Lv.{{colony.nestLevel}}</text>
+      </view>
+      <view class="facility-item">
+        <text class="facility-icon">🏠</text>
+        <text class="facility-name">蚁巢核心</text>
+        <text class="facility-level">Lv.{{colony.nestLevel}}</text>
+      </view>
+      <view class="facility-item">
+        <text class="facility-icon">🔬</text>
+        <text class="facility-name">科技实验室</text>
+        <text class="facility-level">未解锁</text>
+      </view>
+      <view class="facility-item">
+        <text class="facility-icon">🏥</text>
+        <text class="facility-name">医务室</text>
+        <text class="facility-level">未解锁</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="upgrade-section">
+    <button class="upgrade-btn" bindtap="upgradeNest">
+      <text class="btn-text">升级蚁巢 Lv.{{colony.level}} → Lv.{{colony.level + 1}}</text>
+    </button>
+    <text class="upgrade-hint">需要繁荣度30%+，蚁口20+</text>
+  </view>
+</view>

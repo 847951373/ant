@@ -1,0 +1,169 @@
+/* pages/mine/mine.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #3e2723 0%, #5d4037 100%);
+  padding: 20rpx;
+  padding-bottom: 150rpx;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.3);
+  border-radius: 25rpx;
+  padding: 30rpx;
+  margin-bottom: 25rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #8d6e63;
+  margin-right: 25rpx;
+}
+
+.avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.player-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffb300;
+  display: block;
+}
+
+.player-title {
+  font-size: 24rpx;
+  color: #8d6e63;
+  display: block;
+  margin: 8rpx 0;
+}
+
+.player-level {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #bcaaa4;
+}
+
+.exp-bar {
+  width: 150rpx;
+  height: 10rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 5rpx;
+  margin-left: 15rpx;
+  overflow: hidden;
+}
+
+.exp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #8bc34a);
+  border-radius: 5rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ffb300;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.settings-section, .data-section, .other-section {
+  background: rgba(0,0,0,0.25);
+  border-radius: 20rpx;
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid rgba(255,255,255,0.1);
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  display: flex;
+  align-items: center;
+}
+
+.setting-icon {
+  font-size: 36rpx;
+  margin-right: 15rpx;
+}
+
+.setting-name {
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.data-btn {
+  background: rgba(255,255,255,0.1);
+  border-radius: 15rpx;
+  padding: 25rpx;
+  margin-bottom: 15rpx;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.data-btn.danger {
+  background: rgba(244,67,54,0.2);
+}
+
+.data-btn.danger .btn-text {
+  color: #f44336;
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  margin-right: 15rpx;
+}
+
+.btn-text {
+  font-size: 28rpx;
+  color: #fff;
+  flex: 1;
+}
+
+.other-btn {
+  background: rgba(255,255,255,0.08);
+  border-radius: 15rpx;
+  padding: 25rpx;
+  margin-bottom: 15rpx;
+  display: flex;
+  align-items: center;
+}
+
+.btn-arrow {
+  font-size: 32rpx;
+  color: #8d6e63;
+}
+
+.footer {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.version {
+  font-size: 22rpx;
+  color: #8d6e63;
+  display: block;
+}
+
+.copyright {
+  font-size: 24rpx;
+  color: #a1887f;
+  display: block;
+  margin-top: 10rpx;
+}

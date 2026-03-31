@@ -1,0 +1,104 @@
+<view class="container">
+  <!-- 顶部信息栏 -->
+  <view class="header">
+    <view class="player-info">
+      <view class="avatar">
+        <image src="{{player.avatar || '/assets/images/ant-queen.png'}}" mode="aspectFill"></image>
+      </view>
+      <view class="info">
+        <text class="name">{{player.name}}</text>
+        <text class="title">{{player.title}}</text>
+        <view class="level">
+          <text>Lv.{{player.level}}</text>
+          <view class="exp-bar">
+            <view class="exp-fill" style="width: {{player.experience % 100}}%"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="game-time">
+      <text>{{seasonIcon}} {{gameTime.dayCount}}天</text>
+    </view>
+  </view>
+
+  <!-- 资源面板 -->
+  <view class="resource-panel">
+    <view class="panel-title">📦 资源</view>
+    <view class="resource-list">
+      <view class="resource-item" wx:for="{{resourceList}}" wx:key="key">
+        <view class="resource-icon">{{item.icon}}</view>
+        <view class="resource-info">
+          <text class="resource-name">{{item.name}}</text>
+          <text class="resource-value">{{formatNumber(resources[item.key])}}</text>
+          <view class="resource-bar">
+            <view class="resource-fill" style="width: {{getResourcePercent(resources[item.key], storageLimit[item.key])}}%"></view>
+          </view>
+          <text class="resource-limit">/{{formatNumber(storageLimit[item.key])}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 蚁群信息 -->
+  <view class="colony-panel" bindtap="goToColony">
+    <view class="panel-title">🏠 蚁群信息</view>
+    <view class="colony-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{colony.population}}</text>
+        <text class="stat-label">总蚁口</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{colony.maxPopulation}}</text>
+        <text class="stat-label">最大容量</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{colony.level}}</text>
+        <text class="stat-label">蚁巢等级</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{colony.prosperity}}%</text>
+        <text class="stat-label">繁荣度</text>
+      </view>
+    </view>
+    <!-- 蚂蚁类型分布 -->
+    <view class="ant-distribution">
+      <view class="ant-type" wx:for="{{antTypeList}}" wx:key="key">
+        <text class="ant-icon">{{getAntIcon(item.key)}}</text>
+        <text class="ant-count">{{colony.ants[item.key]}}</text>
+        <text class="ant-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="panel-title">⚡ 快捷操作</view>
+    <view class="action-grid">
+      <view class="action-item" wx:for="{{quickActions}}" wx:key="id" bindtap="onQuickAction" data-action="{{item.action}}">
+        <view class="action-icon">{{item.icon}}</view>
+        <text class="action-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日任务预览 -->
+  <view class="mission-preview" bindtap="goToMission">
+    <view class="panel-title">📋 今日任务</view>
+    <view class="mission-list">
+      <view class="mission-item" wx:for="{{missions.dailyTasks}}" wx:key="id" wx:if="{{!item.completed}}">
+        <text class="mission-name">{{item.name}}</text>
+        <view class="mission-progress">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{item.progress / item.target * 100}}%"></view>
+          </view>
+          <text class="progress-text">{{item.progress}}/{{item.target}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="tip-bar">
+    <text>{{currentTip}}</text>
+  </view>
+</view>

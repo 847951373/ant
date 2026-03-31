@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 当前区域 -->
+  <view class="current-area">
+    <view class="area-header">
+      <text class="area-name">{{currentArea.name}}</text>
+      <text class="area-level">Lv.{{currentArea.level}}</text>
+    </view>
+    <view class="area-info">
+      <text class="area-desc">{{currentArea.description}}</text>
+      <view class="area-stats">
+        <view class="stat">
+          <text class="stat-icon">🛡️</text>
+          <text class="stat-value">{{currentArea.safety}}%</text>
+          <text class="stat-label">安全度</text>
+        </view>
+        <view class="stat">
+          <text class="stat-icon">🏠</text>
+          <text class="stat-value">{{currentArea.capacity}}</text>
+          <text class="stat-label">容量</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 资源点 -->
+  <view class="resource-section">
+    <text class="section-title">📍 资源点</text>
+    <view class="resource-list">
+      <view class="resource-item" wx:for="{{resourcePoints}}" wx:key="type">
+        <text class="resource-icon">{{item.icon}}</text>
+        <view class="resource-info">
+          <text class="resource-name">{{item.name}}</text>
+          <text class="resource-amount">+{{item.amount}}/次</text>
+        </view>
+        <button class="collect-btn" bindtap="onCollect" data-type="{{item.type}}">采集</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 敌人 -->
+  <view class="enemy-section" wx:if="{{enemies.length > 0}}">
+    <text class="section-title">⚠️ 危险生物</text>
+    <view class="enemy-list">
+      <view class="enemy-item" wx:for="{{enemies}}" wx:key="id" bindtap="onEncounterEnemy" data-enemyid="{{item.id}}">
+        <text class="enemy-icon">👾</text>
+        <view class="enemy-info">
+          <text class="enemy-name">{{item.name}}</text>
+          <text class="enemy-stats">等级 {{item.level}} | 战力 {{item.power}}</text>
+        </view>
+        <button class="fight-btn">战斗</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 随机事件 -->
+  <view class="event-section">
+    <button class="event-btn" bindtap="triggerRandomEvent">
+      <text class="event-icon">🎲</text>
+      <text class="event-text">随机事件</text>
+    </button>
+  </view>
+
+  <!-- 已探索区域 -->
+  <view class="discovered-section">
+    <text class="section-title">🗺️ 已探索区域</text>
+    <view class="area-grid">
+      <view 
+        class="area-card {{item.id === currentArea.id ? 'current' : ''}}"
+        wx:for="{{discoveredAreas}}"
+        wx:key="id"
+        bindtap="onEnterArea"
+        data-areaid="{{item.id}}"
+      >
+        <text class="card-icon">🏰</text>
+        <text class="card-name">{{item.name}}</text>
+        <text class="card-level">Lv.{{item.level}}</text>
+        <text class="current-badge" wx:if="{{item.id === currentArea.id}}">当前</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可探索区域 -->
+  <view class="explore-section" wx:if="{{availableAreas.length > 0}}">
+    <text class="section-title">🔍 可探索区域</text>
+    <view class="area-grid">
+      <view 
+        class="area-card explore"
+        wx:for="{{availableAreas}}"
+        wx:key="id"
+        bindtap="onExploreArea"
+        data-areaid="{{item.id}}"
+      >
+        <text class="card-icon">❓</text>
+        <text class="card-name">???</text>
+        <text class="card-level">Lv.{{item.level}}</text>
+        <text class="explore-hint">点击探索</text>
+      </view>
+    </view>
+  </view>
+</view>
